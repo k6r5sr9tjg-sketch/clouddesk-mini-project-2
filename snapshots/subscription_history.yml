@@ -1,0 +1,19 @@
+version: 2
+snapshots:
+  - name: subscription_history
+    relation: ref('stg_clouddesk__subscriptions')
+    description: Observed subscription versions. Each row covers one subscription and validity interval.
+    config:
+      schema: snapshots
+      unique_key: subscription_id
+      strategy: check
+      check_cols: [account_id, plan_name, seat_count, reported_mrr, subscription_status, subscription_start_date]
+    columns:
+      - name: subscription_id
+        description: Stable source subscription key shared across versions.
+      - name: dbt_scd_id
+        description: dbt-generated identifier for this version.
+      - name: dbt_valid_from
+        description: Start of the observed validity interval, inclusive.
+      - name: dbt_valid_to
+        description: End of the observed validity interval, exclusive. Null identifies the current version.

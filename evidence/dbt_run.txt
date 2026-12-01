@@ -1,0 +1,31 @@
+$ dbt run --profiles-dir .
+23:22:08  Running with dbt=1.10.15
+23:22:08  Registered adapter: duckdb=1.10.0
+23:22:09  Found 9 models, 26 data tests, 4 seeds, 1 snapshot, 4 sources, 456 macros
+23:22:09  
+23:22:09  Concurrency: 2 threads (target='dev')
+23:22:09  
+23:22:09  1 of 9 START sql view model main_staging.stg_clouddesk__accounts ............... [RUN]
+23:22:09  2 of 9 START sql view model main_staging.stg_clouddesk__subscriptions .......... [RUN]
+23:22:09  2 of 9 OK created sql view model main_staging.stg_clouddesk__subscriptions ..... [OK in 0.10s]
+23:22:09  1 of 9 OK created sql view model main_staging.stg_clouddesk__accounts .......... [OK in 0.11s]
+23:22:09  3 of 9 START sql view model main_staging.stg_clouddesk__tickets ................ [RUN]
+23:22:09  4 of 9 START sql view model main_staging.stg_clouddesk__users .................. [RUN]
+23:22:09  3 of 9 OK created sql view model main_staging.stg_clouddesk__tickets ........... [OK in 0.06s]
+23:22:09  4 of 9 OK created sql view model main_staging.stg_clouddesk__users ............. [OK in 0.06s]
+23:22:09  5 of 9 START sql view model main_intermediate.int_ticket_lifecycle ............. [RUN]
+23:22:09  6 of 9 START sql view model main_intermediate.int_account_activity ............. [RUN]
+23:22:09  5 of 9 OK created sql view model main_intermediate.int_ticket_lifecycle ........ [OK in 0.07s]
+23:22:09  6 of 9 OK created sql view model main_intermediate.int_account_activity ........ [OK in 0.06s]
+23:22:09  7 of 9 START sql table model main_marts.dim_date ............................... [RUN]
+23:22:09  8 of 9 START sql table model main_marts.fct_tickets ............................ [RUN]
+23:22:09  8 of 9 OK created sql table model main_marts.fct_tickets ....................... [OK in 0.11s]
+23:22:09  7 of 9 OK created sql table model main_marts.dim_date .......................... [OK in 0.11s]
+23:22:09  9 of 9 START sql table model main_marts.dim_account ............................ [RUN]
+23:22:09  9 of 9 OK created sql table model main_marts.dim_account ....................... [OK in 0.04s]
+23:22:09  
+23:22:09  Finished running 3 table models, 6 view models in 0 hours 0 minutes and 0.70 seconds (0.70s).
+23:22:10  
+23:22:10  Completed successfully
+23:22:10  
+23:22:10  Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=9

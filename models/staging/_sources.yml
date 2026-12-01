@@ -1,0 +1,18 @@
+version: 2
+sources:
+  - name: clouddesk_raw
+    description: Landing tables loaded from the four supplied CloudDesk CSV extracts.
+    schema: "{{ target.schema }}_raw"
+    tables:
+      - name: accounts
+        identifier: mp2_accounts
+        description: One row per customer account.
+      - name: subscriptions
+        identifier: mp2_subscriptions
+        description: One current row per subscription in the extract.
+      - name: users
+        identifier: mp2_users
+        description: One row per user account membership.
+      - name: tickets
+        identifier: mp2_tickets
+        description: One current row per support ticket.

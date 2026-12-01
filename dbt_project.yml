@@ -1,0 +1,30 @@
+name: clouddesk
+version: '1.0.0'
+config-version: 2
+profile: clouddesk
+require-dbt-version: [">=1.10.5", "<1.11.0"]
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+flags:
+  send_anonymous_usage_stats: false
+  require_generic_test_arguments_property: true
+models:
+  clouddesk:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+seeds:
+  clouddesk:
+    +schema: raw
+    +quote_columns: false
+vars:
+  mrr_review_threshold: 4999

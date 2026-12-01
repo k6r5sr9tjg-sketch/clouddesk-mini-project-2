@@ -1,0 +1,112 @@
+version: 2
+models:
+  - name: dim_account
+    description: Current account dimension for grouping support activity by customer attributes.
+    columns:
+      - name: account_id
+        description: Primary key. One row per source customer account.
+        data_tests:
+          # A duplicate account multiplies ticket rows when support reports join the dimension.
+          - unique
+          # A missing account key prevents tickets from receiving customer attributes.
+          - not_null
+      - name: account_name
+        description: Customer company display name.
+      - name: industry
+        description: Source industry with missing values grouped as Unknown.
+      - name: region
+        description: Uppercase source region code.
+      - name: signup_date
+        description: Account signup date.
+      - name: user_count
+        description: Total source user memberships. Zero for accounts without user rows.
+      - name: active_subscription_count
+        description: Number of active subscriptions in the current extract.
+      - name: active_mrr_review_count
+        description: Active subscriptions with reported MRR above the configured review threshold.
+  - name: dim_date
+    description: One row per calendar day from the earliest opening through the latest opening or completion.
+    columns:
+      - name: date_day
+        description: Calendar date and dimension primary key.
+        data_tests:
+          # A duplicate date multiplies events when facts are joined for daily trends.
+          - unique
+          # A null date has no usable calendar join key.
+          - not_null
+      - name: month_start
+        description: First date of the calendar month.
+      - name: calendar_year
+        description: Four-digit Gregorian year.
+      - name: calendar_quarter
+        description: Gregorian quarter from 1 to 4.
+      - name: month_number
+        description: Gregorian month from 1 to 12.
+      - name: iso_day_of_week
+        description: ISO weekday number with Monday as 1.
+      - name: is_weekend
+        description: True on Saturdays and Sundays.
+  - name: fct_tickets
+    description: One row per support ticket. Use opened_date for intake and closed_date for completion trends.
+    columns:
+      - name: ticket_id
+        description: Primary key. One row per source support ticket.
+        data_tests:
+          # Duplicate ticket rows inflate intake, closure and backlog totals.
+          - unique
+          # A null ticket ID prevents drill-through and makes distinct ticket counts unreliable.
+          - not_null
+      - name: account_id
+        description: Foreign key to the current account dimension.
+        data_tests:
+          # A ticket without an account cannot be attributed to a customer and can disappear from inner-join reports.
+          - not_null
+          # An unmatched ticket loses its region and industry and can disappear from inner-join reports.
+          - relationships:
+              arguments:
+                to: "ref('dim_account')"
+                field: account_id
+      - name: opened_date
+        description: Opening date and required key to the date dimension.
+        data_tests:
+          # An unmatched opening date drops intake from calendar-based reports.
+          - relationships:
+              arguments:
+                to: "ref('dim_date')"
+                field: date_day
+      - name: closed_date
+        description: Completion date and optional key to the date dimension.
+        data_tests:
+          # An unmatched completion date drops a closure from daily totals. A null close date is valid for an open ticket.
+          - relationships:
+              arguments:
+                to: "ref('dim_date')"
+                field: date_day
+      - name: opened_at
+        description: Original opening timestamp with source precision.
+      - name: closed_at
+        description: Completion timestamp, null for tickets that remain open.
+      - name: ticket_priority
+        description: Normalized ticket priority.
+        data_tests:
+          # Unexpected priorities distort priority-based SLA and backlog reporting.
+          - accepted_values:
+              arguments:
+                values: ['low', 'medium', 'high', 'urgent']
+      - name: ticket_category
+        description: Normalized support issue category.
+      - name: ticket_status
+        description: Current normalized lifecycle state.
+        data_tests:
+          # Unexpected lifecycle states could escape the backlog and completion definitions.
+          - accepted_values:
+              arguments:
+                values: ['open', 'closed', 'resolved']
+      - name: is_open
+        description: True when the ticket belongs to the current backlog.
+      - name: resolution_hours
+        description: Elapsed clock hours from opening to completion, null for open tickets.
+      - name: ticket_count
+        description: Additive unit count of one per ticket.
+      - name: source_updated_at
+        description: Last source update timestamp as supplied.

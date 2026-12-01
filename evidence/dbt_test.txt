@@ -1,0 +1,65 @@
+$ dbt test --profiles-dir .
+23:22:17  Running with dbt=1.10.15
+23:22:17  Registered adapter: duckdb=1.10.0
+23:22:18  Found 9 models, 26 data tests, 4 seeds, 1 snapshot, 4 sources, 456 macros
+23:22:18  
+23:22:18  Concurrency: 2 threads (target='dev')
+23:22:18  
+23:22:18  1 of 26 START test accepted_values_fct_tickets_ticket_priority__low__medium__high__urgent  [RUN]
+23:22:18  2 of 26 START test accepted_values_fct_tickets_ticket_status__open__closed__resolved  [RUN]
+23:22:18  2 of 26 PASS accepted_values_fct_tickets_ticket_status__open__closed__resolved . [PASS in 0.14s]
+23:22:18  1 of 26 PASS accepted_values_fct_tickets_ticket_priority__low__medium__high__urgent  [PASS in 0.15s]
+23:22:18  3 of 26 START test accepted_values_stg_clouddesk__subscriptions_subscription_status__active__churned  [RUN]
+23:22:18  4 of 26 START test accepted_values_stg_clouddesk__users_user_role__admin__member__viewer  [RUN]
+23:22:18  3 of 26 PASS accepted_values_stg_clouddesk__subscriptions_subscription_status__active__churned  [PASS in 0.07s]
+23:22:18  4 of 26 PASS accepted_values_stg_clouddesk__users_user_role__admin__member__viewer  [PASS in 0.07s]
+23:22:18  5 of 26 START test not_null_dim_account_account_id ............................. [RUN]
+23:22:18  6 of 26 START test not_null_dim_date_date_day .................................. [RUN]
+23:22:18  5 of 26 PASS not_null_dim_account_account_id ................................... [PASS in 0.05s]
+23:22:18  7 of 26 START test not_null_fct_tickets_account_id ............................. [RUN]
+23:22:18  6 of 26 PASS not_null_dim_date_date_day ........................................ [PASS in 0.06s]
+23:22:18  8 of 26 START test not_null_fct_tickets_ticket_id .............................. [RUN]
+23:22:18  7 of 26 PASS not_null_fct_tickets_account_id ................................... [PASS in 0.05s]
+23:22:18  8 of 26 PASS not_null_fct_tickets_ticket_id .................................... [PASS in 0.04s]
+23:22:18  9 of 26 START test not_null_stg_clouddesk__subscriptions_subscription_id ....... [RUN]
+23:22:18  10 of 26 START test not_null_stg_clouddesk__subscriptions_subscription_status .. [RUN]
+23:22:19  9 of 26 PASS not_null_stg_clouddesk__subscriptions_subscription_id ............. [PASS in 0.05s]
+23:22:19  10 of 26 PASS not_null_stg_clouddesk__subscriptions_subscription_status ........ [PASS in 0.05s]
+23:22:19  11 of 26 START test not_null_stg_clouddesk__users_email_address ................ [RUN]
+23:22:19  12 of 26 START test not_null_stg_clouddesk__users_user_id ...................... [RUN]
+23:22:19  11 of 26 PASS not_null_stg_clouddesk__users_email_address ...................... [PASS in 0.05s]
+23:22:19  13 of 26 START test relationships_fct_tickets_account_id__account_id__ref_dim_account_  [RUN]
+23:22:19  12 of 26 PASS not_null_stg_clouddesk__users_user_id ............................ [PASS in 0.05s]
+23:22:19  14 of 26 START test relationships_fct_tickets_closed_date__date_day__ref_dim_date_  [RUN]
+23:22:19  13 of 26 PASS relationships_fct_tickets_account_id__account_id__ref_dim_account_  [PASS in 0.05s]
+23:22:19  14 of 26 PASS relationships_fct_tickets_closed_date__date_day__ref_dim_date_ ... [PASS in 0.04s]
+23:22:19  15 of 26 START test relationships_fct_tickets_opened_date__date_day__ref_dim_date_  [RUN]
+23:22:19  16 of 26 START test relationships_stg_clouddesk__subscriptions_account_id__account_id__ref_dim_account_  [RUN]
+23:22:19  15 of 26 PASS relationships_fct_tickets_opened_date__date_day__ref_dim_date_ ... [PASS in 0.04s]
+23:22:19  16 of 26 PASS relationships_stg_clouddesk__subscriptions_account_id__account_id__ref_dim_account_  [PASS in 0.04s]
+23:22:19  17 of 26 START test relationships_stg_clouddesk__users_account_id__account_id__ref_dim_account_  [RUN]
+23:22:19  18 of 26 START test subscription_amounts_are_valid ............................. [RUN]
+23:22:19  17 of 26 PASS relationships_stg_clouddesk__users_account_id__account_id__ref_dim_account_  [PASS in 0.04s]
+23:22:19  19 of 26 START test subscription_has_one_current_version ....................... [RUN]
+23:22:19  18 of 26 PASS subscription_amounts_are_valid ................................... [PASS in 0.05s]
+23:22:19  20 of 26 START test ticket_lifecycle_is_consistent ............................. [RUN]
+23:22:19  19 of 26 PASS subscription_has_one_current_version ............................. [PASS in 0.05s]
+23:22:19  20 of 26 PASS ticket_lifecycle_is_consistent ................................... [PASS in 0.04s]
+23:22:19  21 of 26 START test unique_dim_account_account_id .............................. [RUN]
+23:22:19  22 of 26 START test unique_dim_date_date_day ................................... [RUN]
+23:22:19  21 of 26 PASS unique_dim_account_account_id .................................... [PASS in 0.05s]
+23:22:19  22 of 26 PASS unique_dim_date_date_day ......................................... [PASS in 0.05s]
+23:22:19  23 of 26 START test unique_fct_tickets_ticket_id ............................... [RUN]
+23:22:19  24 of 26 START test unique_stg_clouddesk__subscriptions_subscription_id ........ [RUN]
+23:22:19  23 of 26 PASS unique_fct_tickets_ticket_id ..................................... [PASS in 0.04s]
+23:22:19  24 of 26 PASS unique_stg_clouddesk__subscriptions_subscription_id .............. [PASS in 0.04s]
+23:22:19  25 of 26 START test unique_stg_clouddesk__users_email_address .................. [RUN]
+23:22:19  26 of 26 START test unique_stg_clouddesk__users_user_id ........................ [RUN]
+23:22:19  25 of 26 PASS unique_stg_clouddesk__users_email_address ........................ [PASS in 0.04s]
+23:22:19  26 of 26 PASS unique_stg_clouddesk__users_user_id .............................. [PASS in 0.04s]
+23:22:19  
+23:22:19  Finished running 26 data tests in 0 hours 0 minutes and 1.07 seconds (1.07s).
+23:22:19  
+23:22:19  Completed successfully
+23:22:19  
+23:22:19  Done. PASS=26 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=26

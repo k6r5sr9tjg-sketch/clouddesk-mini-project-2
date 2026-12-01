@@ -1,0 +1,17 @@
+23:22:58  Running with dbt=1.10.15
+23:22:58  Registered adapter: duckdb=1.10.0
+23:22:59  Unable to do partial parsing because saved manifest not found. Starting full parse.
+23:23:01  Found 9 models, 26 data tests, 4 seeds, 1 snapshot, 4 sources, 456 macros
+23:23:01  
+23:23:01  Concurrency: 2 threads (target='dev')
+23:23:01  
+23:23:01  1 of 1 START snapshot main_snapshots.subscription_history ...................... [RUN]
+23:23:01  1 of 1 OK snapshotted main_snapshots.subscription_history ...................... [OK in 0.32s]
+23:23:01  
+23:23:01  Finished running 1 snapshot in 0 hours 0 minutes and 0.60 seconds (0.60s).
+23:23:01  
+23:23:01  Completed successfully
+23:23:02  
+23:23:02  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+Verified Type 2 behavior on a disposable database copy: seat count 50 -> 51.
+The previous version closed at the start of the new version, which remains current.

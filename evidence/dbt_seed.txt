@@ -1,0 +1,22 @@
+$ dbt seed --profiles-dir .
+23:22:01  Running with dbt=1.10.15
+23:22:01  Registered adapter: duckdb=1.10.0
+23:22:01  Unable to do partial parsing because saved manifest not found. Starting full parse.
+23:22:04  Found 9 models, 26 data tests, 4 seeds, 1 snapshot, 4 sources, 456 macros
+23:22:04  
+23:22:04  Concurrency: 2 threads (target='dev')
+23:22:04  
+23:22:04  1 of 4 START seed file main_raw.mp2_accounts ................................... [RUN]
+23:22:04  2 of 4 START seed file main_raw.mp2_subscriptions .............................. [RUN]
+23:22:04  1 of 4 OK loaded seed file main_raw.mp2_accounts ............................... [INSERT 60 in 0.14s]
+23:22:04  2 of 4 OK loaded seed file main_raw.mp2_subscriptions .......................... [INSERT 70 in 0.14s]
+23:22:04  3 of 4 START seed file main_raw.mp2_tickets .................................... [RUN]
+23:22:04  4 of 4 START seed file main_raw.mp2_users ...................................... [RUN]
+23:22:04  4 of 4 OK loaded seed file main_raw.mp2_users .................................. [INSERT 301 in 0.15s]
+23:22:04  3 of 4 OK loaded seed file main_raw.mp2_tickets ................................ [INSERT 600 in 0.17s]
+23:22:04  
+23:22:04  Finished running 4 seeds in 0 hours 0 minutes and 0.63 seconds (0.63s).
+23:22:04  
+23:22:04  Completed successfully
+23:22:04  
+23:22:04  Done. PASS=4 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=4

@@ -1,0 +1,111 @@
+version: 2
+models:
+  - name: stg_clouddesk__accounts
+    description: One cleaned row per source account.
+    columns:
+      - name: account_id
+        description: Stable source account identifier.
+      - name: account_name
+        description: Display name of the customer company.
+      - name: industry
+        description: Source industry. Missing classifications stay null in staging.
+      - name: region
+        description: Uppercase source region code.
+      - name: signup_date
+        description: Account signup date.
+      - name: source_updated_at
+        description: Last source update timestamp as supplied.
+  - name: stg_clouddesk__subscriptions
+    description: One cleaned current row per source subscription.
+    columns:
+      - name: subscription_id
+        description: Stable source subscription identifier.
+        data_tests:
+          # Repeated IDs make the snapshot match multiple source rows to one version.
+          - unique
+          # A missing ID prevents dbt from matching subsequent subscription changes to history.
+          - not_null
+      - name: account_id
+        description: Account holding the subscription.
+        data_tests:
+          # An orphan subscription is excluded from the account subscription rollup.
+          - relationships:
+              arguments:
+                to: "ref('dim_account')"
+                field: account_id
+      - name: plan_name
+        description: Normalized plan label.
+      - name: seat_count
+        description: Seats reported for the subscription.
+      - name: reported_mrr
+        description: Monthly recurring revenue as reported. High values are preserved for review.
+      - name: subscription_status
+        description: Normalized subscription status.
+        data_tests:
+          # Any other status could silently exclude a subscription from the active rollup.
+          - accepted_values:
+              arguments:
+                values: ['active', 'churned']
+          # A missing status makes it impossible to classify a subscription as active or churned.
+          - not_null
+      - name: subscription_start_date
+        description: Source subscription start date.
+      - name: source_updated_at
+        description: Last source update timestamp as supplied.
+  - name: stg_clouddesk__users
+    description: One cleaned row per source user, including users who have never signed in.
+    columns:
+      - name: user_id
+        description: Stable source user identifier.
+        data_tests:
+          # Duplicate user IDs inflate membership counts on the account dimension.
+          - unique
+          # A user without an ID cannot be traced to its source membership.
+          - not_null
+      - name: account_id
+        description: Account containing the user membership.
+        data_tests:
+          # An orphan membership is excluded from the account user count.
+          - relationships:
+              arguments:
+                to: "ref('dim_account')"
+                field: account_id
+      - name: email_address
+        description: Trimmed lowercase email address.
+        data_tests:
+          # A normalized collision makes email-based user lookup ambiguous.
+          - unique
+          # Without an email the membership cannot be found by its contact identifier.
+          - not_null
+      - name: user_role
+        description: Normalized role within the account.
+        data_tests:
+          # Unexpected roles compromise segmentation of users by level of access.
+          - accepted_values:
+              arguments:
+                values: ['admin', 'member', 'viewer']
+      - name: user_created_date
+        description: Date the user was created.
+      - name: last_login_date
+        description: Most recent reported login date, nullable.
+      - name: source_updated_at
+        description: Last source update timestamp as supplied.
+  - name: stg_clouddesk__tickets
+    description: One cleaned current row per support ticket.
+    columns:
+      - name: ticket_id
+        description: Stable source support ticket identifier.
+      - name: account_id
+        description: Customer account that opened the ticket.
+      - name: opened_at
+        description: Source opening timestamp.
+      - name: closed_at
+        description: Completion timestamp, null for open tickets.
+      - name: ticket_priority
+        description: Normalized priority label.
+      - name: ticket_category
+        description: Normalized support category.
+      - name: ticket_status
+        description: Normalized lifecycle state.
+      - name: source_updated_at
+        description: Last source update timestamp as supplied.
